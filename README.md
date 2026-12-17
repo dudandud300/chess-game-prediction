@@ -1,22 +1,29 @@
-# Chess game outcome and length
+# Can we predict the outcome before the first move?
 
-**Python, Scikit-learn**
+**Python · scikit-learn · Lichess**
 
-**Data** · [Lichess on Kaggle](https://www.kaggle.com/datasets/datasnaek/chess)
+Logistic regression correctly predicted the outcome of **63% of games** in the test set. It missed every draw.
 
-Download the CSV and save it as `data/games.csv`. [Download instructions](data/README.md)
+![Confusion matrix for logistic regression. No games were classified as draws.](assets/confusion-matrix.png)
 
-Can ratings and game settings predict the winner or the length of a chess game before the first move?
+Every value in the middle column is zero. The model predicted a win for White or Black in every game. Its macro F1 score was **0.43**.
 
-Logistic regression reached 0.63 accuracy and 0.43 macro F1 on the test set. Draws proved difficult to identify. For game length, linear regression had a mean absolute error of 25.12 turns and an R-squared of 0.051. Ratings offered more information about decisive outcomes than game length.
+I also tried to predict game length. Linear regression missed by 25.12 turns on average. Some players may appear in both the training and test sets.
 
-The [notebook](chess.ipynb) includes saved results, limitations and a description of AI assistance. Players may appear in both training and test games.
+[Notebook](chess.ipynb) · [Lichess on Kaggle](https://www.kaggle.com/datasets/datasnaek/chess)
 
-## Reproduce
+<details>
+<summary>Model evaluation and reproducibility</summary>
+
+The R-squared for game length was 0.051. The [notebook](chess.ipynb) includes saved results, limitations and a description of AI assistance.
 
 Run chess.ipynb from top to bottom.
 
 From this directory run `python -m pip install -r requirements.txt` and then `python -m jupyterlab`.
+
+</details>
+
+Download the CSV and save it as `data/games.csv`. [Download instructions](data/README.md)
 
 <details>
 <summary>Data sources and citations</summary>
